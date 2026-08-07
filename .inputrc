@@ -1,0 +1,12 @@
+set editing-mode vi
+
+set keyseq-timeout 50
+set show-mode-in-prompt on
+
+set vi-ins-mode-string "(ins):"
+set vi-cmd-mode-string "(cmd):"
+set emacs-mode-string ""
+
+set keymap vi-insert
+
+"\C-f": "sessionizer\C-M"

@@ -1,0 +1,5 @@
+*.vt100.reverseVideo: true
+*.vt100.faceName: HackNerdFont-Regular:size=13
+*.ttyModes: erase ^?
+*.vt100.backarrowKey: false
+*.vt100.metaSendsEscape: true

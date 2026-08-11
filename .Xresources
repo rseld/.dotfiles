@@ -1,3 +1,4 @@
+*.cursorBlink: false
 *.vt100.backarrowKey: false
 *.ttyModes: erase ^?
 *.vt100.reverseVideo: true

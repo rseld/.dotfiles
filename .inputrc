@@ -3,8 +3,8 @@ set editing-mode vi
 set keyseq-timeout 50
 set show-mode-in-prompt on
 
-set vi-ins-mode-string "(ins):"
-set vi-cmd-mode-string "(cmd):"
+set vi-ins-mode-string "\1\e[94;2;3m\2(INS):\1\e[0m\2 "
+set vi-cmd-mode-string "\1\e[93;2;3m\2(CMD):\1\e[0m\2 "
 set emacs-mode-string ""
 
 set keymap vi-insert

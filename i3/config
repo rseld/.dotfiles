@@ -13,7 +13,7 @@ set $mod Mod4
 
 # Font for window titles. Will also be used by the bar unless a different font
 # is used in the bar {} block below.
-font pango:HackNerdFont-Regular 10
+font pango:JetBrainsMono Nerd Font 11
 
 # This font is widely installed, provides lots of unicode glyphs, right-to-left
 # text rendering and scalability on retina/hidpi displays (thanks to pango).
@@ -38,7 +38,7 @@ exec --no-startup-id nm-applet
 exec_always --no-startup-id picom
 
 # easyeffects autostart
-exec --no-startup-id easyeffects --service-mode
+exec --no-startup-id easyeffects --service-mode && $refresh_i3status
 
 #scrot hotkey stuff
 bindsym --release $mod+Shift+s exec --no-startup-id scrot -s ~/Images/Screenshots/%Y-%m-%d-%T-screenshot.png
@@ -65,7 +65,7 @@ bindsym $mod+c mode "$mode_system"
 exec --no-startup-id feh --bg-scale ~/Images/'Forest.bmp'
 
 # Use pactl to adjust volume in PulseAudio.
-set $refresh_i3status killall -SIGUSR1 i3status
+set $refresh_i3status exec pkill -SIGRTMIN+10 i3blocks
 bindsym XF86AudioRaiseVolume exec --no-startup-id pactl set-sink-volume @DEFAULT_SINK@ +10% && $refresh_i3status
 bindsym XF86AudioLowerVolume exec --no-startup-id pactl set-sink-volume @DEFAULT_SINK@ -10% && $refresh_i3status
 bindsym XF86AudioMute exec --no-startup-id pactl set-sink-mute @DEFAULT_SINK@ toggle && $refresh_i3status
@@ -79,13 +79,13 @@ floating_modifier $mod
 tiling_drag modifier titlebar
 
 # start a terminal
-bindsym $mod+Return exec uxterm
+bindsym $mod+Return exec ghostty
 
 # kill focused window
 bindsym $mod+Shift+q kill
 
 # start dmenu (a program launcher)
-bindsym $mod+d exec --no-startup-id dmenu_run -fn 'HackNerdFont-Regular'
+bindsym $mod+d exec --no-startup-id dmenu_run -fn 'JetBrainsMono Nerd Font'
 # A more modern dmenu replacement is rofi:
 # bindcode $mod+40 exec "rofi -modi drun,run -show drun"
 # There also is i3-dmenu-desktop which only displays applications shipping a
@@ -144,16 +144,16 @@ bindsym $mod+a focus parent
 
 # Define names for default workspaces for which we configure key bindings later on.
 # We use variables to avoid repeating the names in multiple places.
-set $ws1 "1:  "
-set $ws2 "2:  "
-set $ws3 "3:  "
-set $ws4 "4:  "
-set $ws5 "5: "
-set $ws6 "6:  "
-set $ws7 "7:  "
-set $ws8 "8:  "
-set $ws9 "9:  "
-set $ws10 "10:  "
+set $ws1 "1: "
+set $ws2 "2: "
+set $ws3 "3: "
+set $ws4 "4: "
+set $ws5 "5: "
+set $ws6 "6: "
+set $ws7 "7: "
+set $ws8 "8: "
+set $ws9 "9: "
+set $ws10 "10: "
 
 # switch to workspace
 bindsym $mod+1 workspace number $ws1
@@ -253,24 +253,38 @@ bindsym $mod+r mode "resize"
 
 #Deviations from default config
 default_border pixel 3
+for_window[class="com.mitchellh.ghostty"] border pixel 3
 gaps inner 2
 gaps outer 2
 
 # Start i3bar to display a workspace bar (plus the system information i3status
 # finds out, if available)
+
+# colours
+set $bg #16161EAA
+set $fg #C0CAF5
+set $border #3B4621
+set $teal #008080
+set $green #9ECE6A
+set $yellow #E0AF68
+set $red #F7768E
+set $purple #BB9AF7
+set $grey #666666
+
 bar {
         i3bar_command i3bar --transparency
-        status_command i3status
+        font pango:JetBrainsMono Nerd Font 11
+        status_command SCRIPT_DIR=~/Projects/scripts/blocks i3blocks
 colors {
-        background #00000055
-        statusline #aaaaaa
-        separator #aaaaaa
-        
-        focused_workspace  #333333 #00000055 #008080
-        active_workspace   #333333 #00000055 #666666
-        inactive_workspace #00000000 #00000055 #666666
-        urgent_workspace   #b11226 #00000055 #b11226 
-        binding_mode       #bacf4e #00000055 #bacf4e
+        background $bg
+        statusline $fg
+        separator $border
+
+        focused_workspace $teal $bg $teal
+        active_workspace   $grey $bg $grey
+        inactive_workspace $grey $bg $grey
+        urgent_workspace $red $bg $red
+        binding_mode $yellow $bg $yellow
     }
-}        
+}
 

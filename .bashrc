@@ -11,6 +11,7 @@ export PATH="$PATH:$HOME/.local/bin"
 export PATH="$PATH:$HOME/.dotnet/tools"
 source ~/Projects/scripts/git-prompt/git-prompt.sh
 export GIT_PS1_SHOWDIRTYSTATE=1
+export GIT_PS1_SHOWUPSTREAM=1
 
 eval "$(fzf --bash)"
 
@@ -21,8 +22,8 @@ alias top='btop'
 
 RESET='\[\e[0m\]'
 BOLD='\[\e[1m\]'
-TEAL='\[\e[36;2m\]'
-RED='\[\e[91;2;3m\]'
+TEAL='\[\e[36m\]'
+RED='\[\e[91m\]'
 
 PS1="\n${TEAL}${BOLD} > \W/ \$(__git_ps1 '(${RED}%s${TEAL})')${RESET}\n"
 

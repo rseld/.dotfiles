@@ -1,7 +1,8 @@
 UXTerm*termName: xterm-256color
 UXTerm*cursorBlink: false
+UXTerm*faceName: JetBrainsMono Nerd Font
+*.vt100.faceSize: 13
 *.vt100.backarrowKey: false
 *.vt100.reverseVideo: true
-*.vt100.faceName: HackNerdFont-Regular:size=13
 *.vt100.metaSendsEscape: true
 *.ttyModes: erase ^?

@@ -38,7 +38,7 @@ exec --no-startup-id nm-applet
 exec_always --no-startup-id picom
 
 # easyeffects autostart
-exec --no-startup-id easyeffects --service-mode && $refresh_i3status
+exec --no-startup-id easyeffects --service-mode
 
 #scrot hotkey stuff
 bindsym --release $mod+Shift+s exec --no-startup-id scrot -s ~/Images/Screenshots/%Y-%m-%d-%T-screenshot.png
@@ -201,6 +201,7 @@ floating_maximum_size 1600 x 950
 
 #sorting programs to correct workspaces
 for_window [class="UXTerm"] move to workspace $ws1
+for_window [class="com.mitchellh.ghostty"] move to workspace $ws1
 for_window [class="firefox"] move to workspace $ws2
 for_window [class="easyeffects"] move to workspace $ws7
 for_window [class="Spotify"] move to workspace $ws7
